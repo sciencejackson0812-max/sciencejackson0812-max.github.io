@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Yu-Jie Hu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Yu-Jie Hu (胡宇杰), M.S. candidate in Geosciences at National Taiwan University: tephrochronology, volcanic glass geochemistry and geoarchaeology in the western Pacific.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a field notebook laid over a sea chart. Narrow reading column; the map runs wide as the centrepiece. */
+:root{
+  --paper:#F2F5F4; --panel:#FFFFFF; --ink:#16232A; --muted:#566870; --rule:#D3DCDB;
+  --sea:#D6E3E8; --land:#EEF1EA; --coast:#9DB0AA; --grat:#C3D3D8;
+  --accent:#1D6A63; --accent-ink:#FFFFFF;
+  --c-course:#3B61A6; --c-ta:#1D7F72; --c-research:#B9820E; --c-archaeo:#AE4B34;
+  --shadow:0 1px 2px rgba(22,35,42,.06),0 8px 24px rgba(22,35,42,.08);
+  --f-display:"Archivo Narrow","Arial Narrow","Roboto Condensed",sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",system-ui,-apple-system,"Microsoft JhengHei",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0E1417; --panel:#152027; --ink:#E2E9EB; --muted:#93A4AA; --rule:#25343B;
+  --sea:#0F2029; --land:#22302E; --coast:#3E5651; --grat:#1C2F38;
+  --accent:#5BB3A6; --accent-ink:#0E1417;
+  --c-course:#7FA3E6; --c-ta:#4FC0AE; --c-research:#E3B44A; --c-archaeo:#E38369;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0E1417; --panel:#152027; --ink:#E2E9EB; --muted:#93A4AA; --rule:#25343B;
+  --sea:#0F2029; --land:#22302E; --coast:#3E5651; --grat:#1C2F38;
+  --accent:#5BB3A6; --accent-ink:#0E1417;
+  --c-course:#7FA3E6; --c-ta:#4FC0AE; --c-research:#E3B44A; --c-archaeo:#E38369;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.wrap{max-width:1120px;margin:0 auto}
+.col{max-width:760px}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.6rem,3vw,2.1rem);font-weight:700;letter-spacing:.01em}
+h3{font-size:1.15rem;font-weight:600}
+.eyebrow{font-family:var(--f-display);font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--f-mono);font-size:.8rem;font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+section{padding-block:56px;border-top:1px solid var(--rule)}
+section > .wrap > header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:28px}
+
+/* top bar */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:18px}
+.top .mark{font-family:var(--f-display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.95rem;color:var(--ink);text-decoration:none}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.top nav a{font-family:var(--f-display);font-size:.95rem;font-weight:600;color:var(--muted);text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:28px 56px}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:700;letter-spacing:-.005em;margin:10px 0 4px}
+.hero h1 .zh{font-family:var(--f-body);font-weight:400;font-size:.45em;color:var(--muted);margin-left:.35em;letter-spacing:.08em}
+.hero .lede{font-size:1.2rem;line-height:1.55;max-width:34em;margin:16px 0 0}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:6px 12px;border:1px solid var(--rule);border-radius:999px;font-size:.9rem;background:var(--panel)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--c-ta);display:inline-block}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font:600 .95rem var(--f-body);text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{border-color:var(--accent)}
+.btn svg{width:18px;height:18px;flex:none}
+.email{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;font-size:.95rem}
+.email code{font-family:var(--f-mono);font-size:.88rem;user-select:all;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:3px 8px}
+.email button{font:600 .85rem var(--f-body);border:0;background:none;color:var(--accent);cursor:pointer;padding:4px}
+.socials{display:flex;gap:6px;margin-top:10px}
+.socials a{display:inline-flex;width:38px;height:38px;align-items:center;justify-content:center;border-radius:8px;color:var(--muted);border:1px solid var(--rule);background:var(--panel)}
+.socials a:hover{color:var(--accent);border-color:var(--accent)}
+.socials svg{width:18px;height:18px}
+
+.cover{position:relative;max-width:100%}
+.reel{position:relative;aspect-ratio:5/4;max-width:100%;border-radius:12px;overflow:hidden;background:var(--rule)}
+.reel figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.6s ease}
+.reel figure.on{opacity:1}
+.reel img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);transform-origin:var(--o,50% 50%)}
+.reel figure.on img{animation:drift 8s ease-out forwards}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+.reel figcaption{position:absolute;right:12px;bottom:12px;text-align:right;max-width:calc(100% - 24px);background:rgba(14,20,23,.72);color:#E8EEF0;font:600 .82rem var(--f-body);padding:6px 10px;border-radius:7px}
+.reel figcaption span{font-family:var(--f-mono);font-weight:400;font-size:.72rem;opacity:.8;margin-left:6px}
+.dots{display:flex;gap:6px;justify-content:flex-end;margin-top:10px}
+.dots button{width:26px;height:6px;border-radius:3px;border:0;padding:0;background:var(--rule);cursor:pointer}
+.dots button[aria-current="true"]{background:var(--accent)}
+.portrait{position:absolute;left:-26px;bottom:-10px;width:124px;height:124px;border-radius:50%;border:5px solid var(--paper);overflow:hidden;box-shadow:var(--shadow);z-index:2}
+.portrait img{width:100%;height:100%;object-fit:cover}
+
+/* map */
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:stretch}
+.mapbox{position:relative;border-radius:12px;overflow:hidden;background:var(--sea);border:1px solid var(--rule);min-height:520px}
+.mapbox svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.mapbox svg:active{cursor:grabbing}
+.land{fill:var(--land);stroke:var(--coast);stroke-width:.8;vector-effect:non-scaling-stroke}
+.grat{fill:none;stroke:var(--grat);stroke-width:.7;vector-effect:non-scaling-stroke}
+.mk{cursor:pointer}
+.mk circle.dot{stroke:var(--panel);stroke-width:2;vector-effect:non-scaling-stroke;transition:r .15s}
+.mk circle.halo{fill:none;stroke-width:2;vector-effect:non-scaling-stroke;opacity:0}
+.mk.on circle.halo{opacity:1}
+.mk:focus{outline:none}
+.mk:focus-visible circle.halo{opacity:1}
+.maplabel{font:600 11px var(--f-display);letter-spacing:.12em;text-transform:uppercase;fill:var(--muted);pointer-events:none}
+.regions{position:absolute;top:12px;left:12px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 80px)}
+.regions button,.zoom button{font:600 .82rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;padding:7px 11px;border-radius:7px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer;box-shadow:var(--shadow)}
+.regions button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.zoom{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:36px;height:36px;padding:0;font-size:1.1rem}
+.coord{position:absolute;left:12px;bottom:10px;color:var(--muted)}
+.legend{position:absolute;right:12px;bottom:10px;display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:flex-end;background:color-mix(in srgb,var(--panel) 85%,transparent);padding:6px 10px;border-radius:8px;font-size:.8rem;max-width:calc(100% - 24px)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);font:600 .8rem var(--f-body);padding:4px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-140%);opacity:0;transition:opacity .1s}
+.loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0;box-shadow:var(--shadow)}
+.card .cat{display:inline-flex;align-items:center;gap:8px}
+.card .cat i{width:10px;height:10px;border-radius:50%}
+.card h3{font-size:1.4rem;font-weight:700}
+.card .zh{color:var(--muted);font-size:.95rem;margin-left:6px;font-family:var(--f-body);font-weight:400}
+.card .meta{display:flex;flex-direction:column;gap:2px;font-size:.92rem}
+.card .meta b{font-weight:600}
+.card p{margin:0;font-size:.98rem}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;min-width:0}
+.strip button{flex:0 0 46%;scroll-snap-align:start;border:0;padding:0;background:var(--rule);border-radius:8px;overflow:hidden;aspect-ratio:4/3;cursor:zoom-in;max-width:100%}
+.strip button:only-child{flex-basis:100%}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.card .hint{font-size:.85rem;color:var(--muted)}
+
+.sites{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 24px}
+.sites button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:7px 4px;border-bottom:1px solid var(--rule);cursor:pointer;font-size:.95rem}
+.sites button:hover .n,.sites button.on .n{color:var(--accent)}
+.sites button:focus-visible{outline:2px solid var(--accent)}
+.sites i{width:9px;height:9px;border-radius:50%;display:inline-block;transform:translateY(-1px)}
+.sites .d{color:var(--muted);font-family:var(--f-mono);font-size:.75rem;white-space:nowrap}
+
+/* research */
+.research{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
+.research p{margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips span{font:500 .8rem var(--f-mono);padding:4px 9px;border-radius:6px;border:1px solid var(--rule);background:var(--panel)}
+.interests{display:flex;flex-direction:column;gap:18px}
+.interests div{border-left:3px solid var(--accent);padding-left:14px}
+.interests h3{margin-bottom:4px}
+.interests p{margin:0;font-size:.98rem}
+.coreline{margin-top:18px;font-size:.95rem}
+
+/* CV */
+.cv{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 40px}
+.cv > h3{font-family:var(--f-display);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:22px;border-top:1px solid var(--rule)}
+.cv > div{padding-top:20px;border-top:1px solid var(--rule);min-width:0}
+.cv > h3:first-of-type,.cv > h3:first-of-type + div{border-top:0;padding-top:0}
+.ent{margin-bottom:18px}
+.ent:last-child{margin-bottom:0}
+.ent .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px}
+.ent .row b{font-weight:700}
+.ent .when{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);white-space:nowrap;padding-top:4px}
+.ent .org{font-style:italic;color:var(--muted)}
+.ent ul{margin:6px 0 0;padding-left:18px}
+.ent li{margin:2px 0}
+.ref{margin:0 0 10px;padding-left:22px;text-indent:-22px}
+.ref:last-child{margin-bottom:0}
+.sub{font-family:var(--f-display);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;color:var(--muted);margin:16px 0 8px}
+.sub:first-child{margin-top:0}
+.hon{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 12px;margin:0}
+.hon dt{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);padding-top:4px}
+.hon dd{margin:0 0 8px}
+.hon dd small{display:block;color:var(--muted);font-size:.88rem}
+
+footer{border-top:1px solid var(--rule);padding-block:36px 48px;font-size:.92rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* photo galleries: justified rows */
+.ph > .wrap > header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:start;gap:8px 40px}
+.ph .intro p{margin:0;max-width:62ch}
+.gal{display:flex;flex-direction:column;gap:10px}
+.gal.story{margin-bottom:32px}
+.jr{display:flex;gap:10px}
+.jr figure{flex:var(--ar) 1 0;aspect-ratio:var(--ar);margin:0;position:relative;min-width:0;border-radius:10px;overflow:hidden;background:var(--rule)}
+.jr button{all:unset;display:block;width:100%;height:100%;cursor:zoom-in}
+.jr button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.jr img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.jr figure:hover img{transform:scale(1.03)}
+.jr figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 9px;color:#F1F5F6;font:500 .84rem/1.35 var(--f-body);
+  background:linear-gradient(to top,rgba(10,15,18,.82),rgba(10,15,18,0));pointer-events:none;text-wrap:pretty}
+.story .jr figure{aspect-ratio:auto!important;overflow:visible;background:none;border-radius:0}
+.story .jr button{aspect-ratio:var(--ar);height:auto;border-radius:10px;overflow:hidden;background:var(--rule)}
+.story .jr figcaption{position:static;background:none;color:var(--muted);padding:8px 2px 0;font-size:.88rem}
+.story .jr figcaption b{color:var(--ink);font-family:var(--f-display);letter-spacing:.04em}
+.facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.facts div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.facts b{font-family:var(--f-display);font-size:1.15rem}
+.facts span{font-size:.86rem;color:var(--muted);line-height:1.35}
+.cvd summary{cursor:pointer;font:600 1rem var(--f-body);color:var(--accent);padding:10px 0;list-style-position:inside}
+.cvd[open] summary{margin-bottom:18px}
+@media (max-width:900px){
+  .ph > .wrap > header{grid-template-columns:1fr}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  .jr{flex-wrap:wrap}
+  .jr figure{flex:1 1 calc(50% - 5px);aspect-ratio:4/5}
+  .jr figure:only-child{flex-basis:100%;aspect-ratio:var(--ar)}
+  .jr:has(figure:nth-child(3):last-child) figure:first-child{flex-basis:100%;aspect-ratio:3/2}
+  .story .jr figure,.story .jr:has(figure:nth-child(3):last-child) figure:first-child{flex-basis:100%;aspect-ratio:var(--ar)}
+  .jr figcaption{font-size:.78rem;padding:22px 9px 7px}
+}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(8,12,14,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.lb img{max-width:100%;max-height:calc(100% - 70px);object-fit:contain;border-radius:6px}
+.lb p{color:#E2E9EB;margin:0;font-size:.95rem;text-align:center;max-width:60ch}
+.lb button{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));font:600 .9rem var(--f-body);background:#E2E9EB;color:#16232A;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:28px}
+  .portrait{left:12px;bottom:6px;width:96px;height:96px}
+  .dots{justify-content:flex-end}
+  .mapgrid{grid-template-columns:1fr}
+  .research{grid-template-columns:1fr}
+  .cv{grid-template-columns:1fr;gap:6px}
+  .cv > h3{padding-top:22px}
+  .cv > div{border-top:0;padding-top:4px}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .mapbox{min-height:440px}
+  .legend{left:12px;right:12px;justify-content:flex-start;bottom:10px}
+  .coord{display:none}
+  .strip button{flex-basis:70%}
+}
+</style>
+
+</head>
+<body>
+<div class="wrap top">
+  <a class="mark" href="#top">Yu-Jie Hu</a>
+  <nav aria-label="Sections">
+    <a href="#research">Research</a>
+    <a href="#field">Field map</a>
+    <a href="#talks">Talks</a>
+    <a href="#lab">Lab</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#outreach">Outreach</a>
+    <a href="#cv">CV</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div>
+
+<div class="wrap hero" id="top">
+  <div>
+    <div class="eyebrow">Geosciences · Anthropology · National Taiwan University</div>
+    <h1>Yu-Jie Hu<span class="zh">胡宇杰</span></h1>
+    <p class="lede">I trace volcanic ash in marine sediment back to the volcanoes that erupted it, and use those records to ask how arc volcanism, landscapes and island societies have changed across the western Pacific.</p>
+    <div class="status"><i></i>M.S. candidate, graduating Jan 2027 · seeking PhD opportunities for Fall 2027</div>
+    <div class="actions">
+      <a class="btn primary" href="#field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>
+        Explore the field map</a>
+      <a class="btn" href="Hu_YuJie_CV.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+        CV (PDF)</a>
+    </div>
+    <div class="email">
+      <code id="mail">sciencejackson0812@gmail.com</code>
+      <button type="button" id="copy">Copy email</button>
+    </div>
+    <div class="socials">
+      <a href="https://www.linkedin.com/in/yu-jie-hu" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></a>
+      <a href="https://www.facebook.com/hu.yu.jie.100200/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3H13.5V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg></a>
+      <a href="https://www.instagram.com/aaekl_rrsstw/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+    </div>
+  </div>
+  <div class="cover">
+    <div class="reel" id="reel" aria-roledescription="slideshow" aria-label="Field photographs">
+      <figure class="on" style="--o:50% 40%"><img src="img/hero/unzen16-2.jpg" alt="Steam rising from the Heisei-Shinzan lava dome, Unzen"><figcaption>Heisei-Shinzan lava dome, Unzen<span>Nov 2026</span></figcaption></figure>
+      <figure style="--o:30% 60%"><img src="img/hero/lanyu26-1.jpg" alt="Volcanic coast of Lanyu with islets offshore" loading="lazy"><figcaption>Volcanic coast of Lanyu<span>Nov 2026</span></figcaption></figure>
+      <figure style="--o:50% 30%"><img src="img/hero/igneous-1.jpg" alt="Columnar-jointed basalt in Penghu" loading="lazy"><figcaption>Columnar basalt, Penghu<span>Jun 2023</span></figcaption></figure>
+      <figure style="--o:60% 50%"><img src="img/hero/penghu26-3.jpg" alt="Basalt cliffs above a coastal road in Penghu" loading="lazy"><figcaption>Basalt cliffs, Penghu islands<span>Aug 2026</span></figcaption></figure>
+      <figure style="--o:50% 60%"><img src="img/hero/hehuan-1.jpg" alt="Cloud sea over the Central Range at Hehuanshan" loading="lazy"><figcaption>Cloud sea over the Central Range<span>Nov 2021</span></figcaption></figure>
+      <figure style="--o:40% 50%"><img src="img/hero/guishan-1.jpg" alt="Cliffs of Guishan Island, an andesitic volcano off Yilan" loading="lazy"><figcaption>Guishan Island, off Yilan<span>May 2026</span></figcaption></figure>
+    </div>
+    <div class="portrait"><img src="img/portrait.jpg" alt="Yu-Jie Hu in a field helmet on Unzen Volcano"></div>
+    <div class="dots" id="dots" role="group" aria-label="Choose photo"></div>
+  </div>
+</div>
+</div>
+
+<section id="research">
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow">Master's thesis</div>
+        <h2>Fingerprinting Luzon Arc tephra</h2>
+      </div>
+    </header>
+    <div class="gal story">
+<div class="jr"><figure style="--ar:1.333"><button type="button" data-full="img/cruise-1.jpg" data-cap="01 · Core. Handling a core at sea on R/V New Ocean Researcher 1, 2025. MD97-2143 itself was raised by R/V Marion Dufresne in 1997." aria-label="Enlarge: 01 · Core. Handling a core at sea on R/V New Ocean Researcher 1, 2025. MD97-2143 itself was raised by R/V Marion Dufresne in 1997."><img src="img/t/cruise-1.jpg" alt="01 · Core. Handling a core at sea on R/V New Ocean Researcher 1, 2025. MD97-2143 itself was raised by R/V Marion Dufresne in 1997." loading="lazy"></button><figcaption>01 · Core. Handling a core at sea on R/V New Ocean Researcher 1, 2025. MD97-2143 itself was raised by R/V Marion Dufresne in 1997.</figcaption></figure><figure style="--ar:2.158"><button type="button" data-full="img/thesis-fig.jpg" data-cap="02 · Shard. Glass and non-glass grains told apart by shape across 16,830 particles (left); an SEM view of layer L2.5 classified grain by grain (right)." aria-label="Enlarge: 02 · Shard. Glass and non-glass grains told apart by shape across 16,830 particles (left); an SEM view of layer L2.5 classified grain by grain (right)."><img src="img/t/thesis-fig.jpg" alt="02 · Shard. Glass and non-glass grains told apart by shape across 16,830 particles (left); an SEM view of layer L2.5 classified grain by grain (right)." loading="lazy"></button><figcaption>02 · Shard. Glass and non-glass grains told apart by shape across 16,830 particles (left); an SEM view of layer L2.5 classified grain by grain (right).</figcaption></figure><figure style="--ar:1.333"><button type="button" data-full="img/unzen16-2.jpg" data-cap="03 · Volcano. The Heisei-Shinzan lava dome of Unzen, where I joined observatory fieldwork in Nov 2026." aria-label="Enlarge: 03 · Volcano. The Heisei-Shinzan lava dome of Unzen, where I joined observatory fieldwork in Nov 2026."><img src="img/t/unzen16-2.jpg" alt="03 · Volcano. The Heisei-Shinzan lava dome of Unzen, where I joined observatory fieldwork in Nov 2026." loading="lazy"></button><figcaption>03 · Volcano. The Heisei-Shinzan lava dome of Unzen, where I joined observatory fieldwork in Nov 2026.</figcaption></figure></div>
+    </div>
+    <div class="research">
+      <div>
+        <p>Marine core MD97-2143, taken on the Benham Rise east of Luzon, holds eleven visible tephra layers spanning roughly the last two million years. Earlier work matched most of them only to a broad volcanic corridor in southwestern Luzon and left three without a source.</p>
+        <p>I re-analysed the layers one glass shard at a time. SEM-EDS imaging screens out minerals and microlite-bearing glass; EPMA and LA-ICP-MS then measure major and trace elements on the same clean shards. A random-forest image classifier separates glass from other grains, Gaussian mixture models pull apart the chemical populations within each layer, and a two-stage statistical test compares each population with a reference database of Philippine volcanoes that I compiled from the literature. The test can reject every candidate, so a weak match stays unassigned instead of being forced onto the nearest volcano.</p>
+        <p>The result resolves most layers to individual volcanic centres in southern Luzon, and I will present it at the AGU Annual Meeting in San Francisco in December 2026 (poster V41F-3832).</p>
+        <div class="chips" aria-label="Methods">
+          <span>SEM-EDS</span><span>EPMA</span><span>LA-ICP-MS</span><span>optical petrography</span><span>Python · scikit-learn</span><span>random forest</span><span>Gaussian mixture models</span><span>Mahalanobis + typicality test</span><span>QGIS</span>
+        </div>
+        <p class="coreline muted">Advisor: Prof. Mei-Fei Chu, Department of Geosciences, National Taiwan University. Co-authors on the AGU poster: Y. Iizuka, H.-Y. Lee and C.-S. Horng (Academia Sinica).</p>
+      </div>
+      <div class="interests">
+        <div>
+          <h3>Tephrochronology and provenance</h3>
+          <p>Single-shard glass geochemistry, multi-core tephra correlation, and statistical source assignment that can reject a poor match.</p>
+        </div>
+        <div>
+          <h3>Arc volcanism through time</h3>
+          <p>Eruption frequency and magnitude from marine tephra records, and how arc volcanism and climate are linked across the western Pacific.</p>
+        </div>
+        <div>
+          <h3>Volcanoes and society</h3>
+          <p>Long-term eruption records read alongside archaeological and historical evidence, for hazard assessment in East Asia, the western Pacific and Oceania. My second degree in anthropology and my archaeological fieldwork come in here.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="field">
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow">Field notebook, 2021–2026</div>
+        <h2>Where I have worked</h2>
+      </div>
+      <p class="muted col" style="margin:0;max-width:38em">Every point is a place I have mapped, sampled, dug, taught or sailed. Hover or tap a point to read what I did there. Drag to pan, and use the buttons to jump between Taiwan, Kyushu and Palau.</p>
+    </header>
+    <div class="mapgrid">
+      <div class="mapbox" id="mapbox">
+        <div class="loading" id="loading">Loading coastline…</div>
+        <svg id="map" role="img" aria-label="Map of field sites in Taiwan, Japan, the Philippine Sea and Palau"></svg>
+        <div class="regions" role="group" aria-label="Map region">
+          <button type="button" data-r="taiwan" aria-pressed="true">Taiwan</button>
+          <button type="button" data-r="kyushu" aria-pressed="false">Kyushu</button>
+          <button type="button" data-r="palau" aria-pressed="false">Palau</button>
+          <button type="button" data-r="all" aria-pressed="false">West Pacific</button>
+        </div>
+        <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div>
+        <div class="coord mono" id="coord"></div>
+        <div class="legend" id="legend"></div>
+        <div class="tip" id="tip"></div>
+      </div>
+      <article class="card" id="card" aria-live="polite"></article>
+    </div>
+    <div class="sites" id="sites"></div>
+  </div>
+</section>
+
+<section id="talks" class="ph">
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow">Presentations and awards</div>
+        <h2>Showing the work</h2>
+      </div>
+      <div class="intro"><p>I have presented the tephra project at departmental and national meetings, and archaeological petrography at the Taiwan Society of Archaeology. Both posters won awards.</p></div>
+    </header>
+    <div class="gal">
+<div class="jr"><figure style="--ar:1.778"><button type="button" data-full="img/ev-youth26-1.jpg" data-cap="“Advancing tephra provenance”, 52nd Youth Forum, NTU Geosciences, 2026" aria-label="Enlarge: “Advancing tephra provenance”, 52nd Youth Forum, NTU Geosciences, 2026"><img src="img/t/ev-youth26-1.jpg" alt="“Advancing tephra provenance”, 52nd Youth Forum, NTU Geosciences, 2026" loading="lazy"></button><figcaption>“Advancing tephra provenance”, 52nd Youth Forum, NTU Geosciences, 2026</figcaption></figure><figure style="--ar:0.75"><button type="button" data-full="img/ev-ctgs-2.jpg" data-cap="Excellent Student Paper Award, CTGS–GST annual conference, Chiayi, 2026" aria-label="Enlarge: Excellent Student Paper Award, CTGS–GST annual conference, Chiayi, 2026"><img src="img/t/ev-ctgs-2.jpg" alt="Excellent Student Paper Award, CTGS–GST annual conference, Chiayi, 2026" loading="lazy"></button><figcaption>Excellent Student Paper Award, CTGS–GST annual conference, Chiayi, 2026</figcaption></figure></div>
+<div class="jr"><figure style="--ar:1.333"><button type="button" data-full="img/ev-ctgs-1.jpg" data-cap="Talking through the MD97-2143 poster, Chiayi, 2026" aria-label="Enlarge: Talking through the MD97-2143 poster, Chiayi, 2026"><img src="img/t/ev-ctgs-1.jpg" alt="Talking through the MD97-2143 poster, Chiayi, 2026" loading="lazy"></button><figcaption>Talking through the MD97-2143 poster, Chiayi, 2026</figcaption></figure><figure style="--ar:0.75"><button type="button" data-full="img/ev-tsa-1.jpg" data-cap="Excellent Poster Award, Taiwan Society of Archaeology, 2024" aria-label="Enlarge: Excellent Poster Award, Taiwan Society of Archaeology, 2024"><img src="img/t/ev-tsa-1.jpg" alt="Excellent Poster Award, Taiwan Society of Archaeology, 2024" loading="lazy"></button><figcaption>Excellent Poster Award, Taiwan Society of Archaeology, 2024</figcaption></figure><figure style="--ar:1.333"><button type="button" data-full="img/ev-tsa-2.jpg" data-cap="Petrography of the Gaoshifo Police Residence, poster, 2024" aria-label="Enlarge: Petrography of the Gaoshifo Police Residence, poster, 2024"><img src="img/t/ev-tsa-2.jpg" alt="Petrography of the Gaoshifo Police Residence, poster, 2024" loading="lazy"></button><figcaption>Petrography of the Gaoshifo Police Residence, poster, 2024</figcaption></figure></div>
+    </div>
+  </div>
+</section>
+
+<section id="lab" class="ph">
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow">Laboratory and archaeological science</div>
+        <h2>At the bench</h2>
+      </div>
+      <div class="intro"><p>I learned laboratory geochemistry on geothermal scale as a STRIDE-C summer fellow (2023, rated Excellent). Since then I have turned petrography on archaeology: building stone at Gaoshifo, and Lapita pottery as a research assistant at Academia Sinica, where I also guided five visiting Pacific archaeologists through the January 2026 workshop.</p></div>
+    </header>
+    <div class="gal">
+<div class="jr"><figure style="--ar:1.333"><button type="button" data-full="img/ev-stride-1.jpg" data-cap="In the lab, STRIDE-C summer research, 2023" aria-label="Enlarge: In the lab, STRIDE-C summer research, 2023"><img src="img/t/ev-stride-1.jpg" alt="In the lab, STRIDE-C summer research, 2023" loading="lazy"></button><figcaption>In the lab, STRIDE-C summer research, 2023</figcaption></figure><figure style="--ar:1.333"><button type="button" data-full="img/ev-stride-2.jpg" data-cap="A geothermal scale sample, 2023" aria-label="Enlarge: A geothermal scale sample, 2023"><img src="img/t/ev-stride-2.jpg" alt="A geothermal scale sample, 2023" loading="lazy"></button><figcaption>A geothermal scale sample, 2023</figcaption></figure><figure style="--ar:1.333"><button type="button" data-full="img/ev-stride-3.jpg" data-cap="Grinding scale for analysis, 2023" aria-label="Enlarge: Grinding scale for analysis, 2023"><img src="img/t/ev-stride-3.jpg" alt="Grinding scale for analysis, 2023" loading="lazy"></button><figcaption>Grinding scale for analysis, 2023</figcaption></figure></div>
+<div class="jr"><figure style="--ar:0.75"><button type="button" data-full="img/ev-lab2601-1.jpg" data-cap="A visiting Pacific archaeologist examines sherds, Academia Sinica, Jan 2026" aria-label="Enlarge: A visiting Pacific archaeologist examines sherds, Academia Sinica, Jan 2026"><img src="img/t/ev-lab2601-1.jpg" alt="A visiting Pacific archaeologist examines sherds, Academia Sinica, Jan 2026" loading="lazy"></button><figcaption>A visiting Pacific archaeologist examines sherds, Academia Sinica, Jan 2026</figcaption></figure><figure style="--ar:0.75"><button type="button" data-full="img/ev-lab2601-2.jpg" data-cap="A reconstructed pottery vessel, Academia Sinica, 2026" aria-label="Enlarge: A reconstructed pottery vessel, Academia Sinica, 2026"><img src="img/t/ev-lab2601-2.jpg" alt="A reconstructed pottery vessel, Academia Sinica, 2026" loading="lazy"></button><figcaption>A reconstructed pottery vessel, Academia Sinica, 2026</figcaption></figure><figure style="--ar:1.333"><button type="button" data-full="img/ev-lab2601-3.jpg" data-cap="A perforated stone disc, Academia Sinica, 2026" aria-label="Enlarge: A perforated stone disc, Academia Sinica, 2026"><img src="img/t/ev-lab2601-3.jpg" alt="A perforated stone disc, Academia Sinica, 2026" loading="lazy"></button><figcaption>A perforated stone disc, Academia Sinica, 2026</figcaption></figure></div>
+<div class="jr"><figure style="--ar:1.778"><button type="button" data-full="img/ev-lapitaws-1.jpg" data-cap="Lapita and Field School Workshop, Academia Sinica, 21 Jan 2026" aria-label="Enlarge: Lapita and Field School Workshop, Academia Sinica, 21 Jan 2026"><img src="img/t/ev-lapitaws-1.jpg" alt="Lapita and Field School Workshop, Academia Sinica, 21 Jan 2026" loading="lazy"></button><figcaption>Lapita and Field School Workshop, Academia Sinica, 21 Jan 2026</figcaption></figure><figure style="--ar:1.333"><button type="button" data-full="img/gaoshifo-1.jpg" data-cap="Excavation beside the stone wall foundations, Gaoshifo, Pingtung, 2024" aria-label="Enlarge: Excavation beside the stone wall foundations, Gaoshifo, Pingtung, 2024"><img src="img/t/gaoshifo-1.jpg" alt="Excavation beside the stone wall foundations, Gaoshifo, Pingtung, 2024" loading="lazy"></button><figcaption>Excavation beside the stone wall foundations, Gaoshifo, Pingtung, 2024</figcaption></figure></div>
+    </div>
+  </div>
+</section>
+
+<section id="teaching" class="ph">
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow">Teaching</div>
+        <h2>In the classroom and the field</h2>
+      </div>
+      <div class="intro"><p>Teaching assistant for six consecutive semesters, across 22 course offerings. As head TA for Introduction to Geological Survey I in April 2025, I ran the four-day field course on the northeast and east coasts, radio in hand. In the Earth Materials Lab I teach igneous petrography in thin section and hand specimen, and since September 2026 I have taught Geography Olympiad classes at Kang Chiao International School.</p></div>
+    </header>
+    <div class="gal">
+<div class="jr"><figure style="--ar:1.492"><button type="button" data-full="img/geoI25-1.jpg" data-cap="Head TA on the outcrop, Introduction to Geological Survey I, Apr 2025" aria-label="Enlarge: Head TA on the outcrop, Introduction to Geological Survey I, Apr 2025"><img src="img/t/geoI25-1.jpg" alt="Head TA on the outcrop, Introduction to Geological Survey I, Apr 2025" loading="lazy"></button><figcaption>Head TA on the outcrop, Introduction to Geological Survey I, Apr 2025</figcaption></figure><figure style="--ar:1.499"><button type="button" data-full="img/geoI25-4.jpg" data-cap="Students reading the pebbles on a cobble beach, Geological Survey I, 2025" aria-label="Enlarge: Students reading the pebbles on a cobble beach, Geological Survey I, 2025"><img src="img/t/geoI25-4.jpg" alt="Students reading the pebbles on a cobble beach, Geological Survey I, 2025" loading="lazy"></button><figcaption>Students reading the pebbles on a cobble beach, Geological Survey I, 2025</figcaption></figure><figure style="--ar:1.778"><button type="button" data-full="img/geoI25-2.jpg" data-cap="Guishan Island offshore, Geological Survey I, 2025" aria-label="Enlarge: Guishan Island offshore, Geological Survey I, 2025"><img src="img/t/geoI25-2.jpg" alt="Guishan Island offshore, Geological Survey I, 2025" loading="lazy"></button><figcaption>Guishan Island offshore, Geological Survey I, 2025</figcaption></figure></div>
+<div class="jr"><figure style="--ar:1.333"><button type="button" data-full="img/lab1-7.jpg" data-cap="Igneous rock in thin section: teaching material for the Earth Materials Lab" aria-label="Enlarge: Igneous rock in thin section: teaching material for the Earth Materials Lab"><img src="img/t/lab1-7.jpg" alt="Igneous rock in thin section: teaching material for the Earth Materials Lab" loading="lazy"></button><figcaption>Igneous rock in thin section: teaching material for the Earth Materials Lab</figcaption></figure><figure style="--ar:1.333"><button type="button" data-full="img/lab1-1.jpg" data-cap="Igneous rock in thin section: teaching material for the Earth Materials Lab" aria-label="Enlarge: Igneous rock in thin section: teaching material for the Earth Materials Lab"><img src="img/t/lab1-1.jpg" alt="Igneous rock in thin section: teaching material for the Earth Materials Lab" loading="lazy"></button><figcaption>Igneous rock in thin section: teaching material for the Earth Materials Lab</figcaption></figure><figure style="--ar:1.333"><button type="button" data-full="img/lab1-3.jpg" data-cap="Igneous rock in thin section: teaching material for the Earth Materials Lab" aria-label="Enlarge: Igneous rock in thin section: teaching material for the Earth Materials Lab"><img src="img/t/lab1-3.jpg" alt="Igneous rock in thin section: teaching material for the Earth Materials Lab" loading="lazy"></button><figcaption>Igneous rock in thin section: teaching material for the Earth Materials Lab</figcaption></figure><figure style="--ar:1.333"><button type="button" data-full="img/lab1-2.jpg" data-cap="Igneous rock in thin section: teaching material for the Earth Materials Lab" aria-label="Enlarge: Igneous rock in thin section: teaching material for the Earth Materials Lab"><img src="img/t/lab1-2.jpg" alt="Igneous rock in thin section: teaching material for the Earth Materials Lab" loading="lazy"></button><figcaption>Igneous rock in thin section: teaching material for the Earth Materials Lab</figcaption></figure></div>
+<div class="jr"><figure style="--ar:1.333"><button type="button" data-full="img/kangchiao-1.jpg" data-cap="Geography Olympiad class, Kang Chiao International School, Oct 2026" aria-label="Enlarge: Geography Olympiad class, Kang Chiao International School, Oct 2026"><img src="img/t/kangchiao-1.jpg" alt="Geography Olympiad class, Kang Chiao International School, Oct 2026" loading="lazy"></button><figcaption>Geography Olympiad class, Kang Chiao International School, Oct 2026</figcaption></figure><figure style="--ar:1.333"><button type="button" data-full="img/kangchiao-2.jpg" data-cap="“Science needs imagination”: Geography Olympiad class, Kang Chiao, 2026" aria-label="Enlarge: “Science needs imagination”: Geography Olympiad class, Kang Chiao, 2026"><img src="img/t/kangchiao-2.jpg" alt="“Science needs imagination”: Geography Olympiad class, Kang Chiao, 2026" loading="lazy"></button><figcaption>“Science needs imagination”: Geography Olympiad class, Kang Chiao, 2026</figcaption></figure></div>
+<div class="jr"><figure style="--ar:1.333"><button type="button" data-full="img/ev-b14-1.jpg" data-cap="Campus building-stone walk with first-year students, Oct 2025" aria-label="Enlarge: Campus building-stone walk with first-year students, Oct 2025"><img src="img/t/ev-b14-1.jpg" alt="Campus building-stone walk with first-year students, Oct 2025" loading="lazy"></button><figcaption>Campus building-stone walk with first-year students, Oct 2025</figcaption></figure><figure style="--ar:1.333"><button type="button" data-full="img/geoII25-1.jpg" data-cap="First-year students in the Xiuguluan river bed, 2025" aria-label="Enlarge: First-year students in the Xiuguluan river bed, 2025"><img src="img/t/geoII25-1.jpg" alt="First-year students in the Xiuguluan river bed, 2025" loading="lazy"></button><figcaption>First-year students in the Xiuguluan river bed, 2025</figcaption></figure><figure style="--ar:0.75"><button type="button" data-full="img/kyushu25-3.jpg" data-cap="Amakusa, overseas field course in Kyushu, 2025" aria-label="Enlarge: Amakusa, overseas field course in Kyushu, 2025"><img src="img/t/kyushu25-3.jpg" alt="Amakusa, overseas field course in Kyushu, 2025" loading="lazy"></button><figcaption>Amakusa, overseas field course in Kyushu, 2025</figcaption></figure></div>
+<div class="jr"><figure style="--ar:1.667"><button type="button" data-full="img/geoI25-5.jpg" data-cap="The whole class at the end of Geological Survey I, Apr 2025" aria-label="Enlarge: The whole class at the end of Geological Survey I, Apr 2025"><img src="img/t/geoI25-5.jpg" alt="The whole class at the end of Geological Survey I, Apr 2025" loading="lazy"></button><figcaption>The whole class at the end of Geological Survey I, Apr 2025</figcaption></figure><figure style="--ar:1.333"><button type="button" data-full="img/earthmat-2.jpg" data-cap="Earth Materials field trip on the north coast, 2024" aria-label="Enlarge: Earth Materials field trip on the north coast, 2024"><img src="img/t/earthmat-2.jpg" alt="Earth Materials field trip on the north coast, 2024" loading="lazy"></button><figcaption>Earth Materials field trip on the north coast, 2024</figcaption></figure><figure style="--ar:1.333"><button type="button" data-full="img/kyushu26-1.jpg" data-cap="Aso, overseas field course in Kyushu, 2026" aria-label="Enlarge: Aso, overseas field course in Kyushu, 2026"><img src="img/t/kyushu26-1.jpg" alt="Aso, overseas field course in Kyushu, 2026" loading="lazy"></button><figcaption>Aso, overseas field course in Kyushu, 2026</figcaption></figure></div>
+    </div>
+  </div>
+</section>
+
+<section id="outreach" class="ph">
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow">Outreach</div>
+        <h2>Taking geoscience outside</h2>
+      </div>
+      <div class="intro"><p>Volcano models with children at the Little Geologist Camp, jade and archaeology for a Bunun village camp in Qubing, a youth project that followed Penghu basalt tools across the Taiwan Strait, Island Resonance, a gamified field module our team tested with partners in Palau, and night-sky observing with the Cheng Kung Senior High School astronomy club, which I advise.</p></div>
+    </header>
+    <div class="gal">
+<div class="jr"><figure style="--ar:1.499"><button type="button" data-full="img/ev-lgc25-1.jpg" data-cap="Volcano talk, Little Geologist Camp, 2025" aria-label="Enlarge: Volcano talk, Little Geologist Camp, 2025"><img src="img/t/ev-lgc25-1.jpg" alt="Volcano talk, Little Geologist Camp, 2025" loading="lazy"></button><figcaption>Volcano talk, Little Geologist Camp, 2025</figcaption></figure><figure style="--ar:1.333"><button type="button" data-full="img/ev-lgc23-1.jpg" data-cap="A volcano model built at the Little Geologist Camp, 2023" aria-label="Enlarge: A volcano model built at the Little Geologist Camp, 2023"><img src="img/t/ev-lgc23-1.jpg" alt="A volcano model built at the Little Geologist Camp, 2023" loading="lazy"></button><figcaption>A volcano model built at the Little Geologist Camp, 2023</figcaption></figure><figure style="--ar:1.333"><button type="button" data-full="img/ev-lgc23-2.jpg" data-cap="A landscape model, Little Geologist Camp, 2023" aria-label="Enlarge: A landscape model, Little Geologist Camp, 2023"><img src="img/t/ev-lgc23-2.jpg" alt="A landscape model, Little Geologist Camp, 2023" loading="lazy"></button><figcaption>A landscape model, Little Geologist Camp, 2023</figcaption></figure></div>
+<div class="jr"><figure style="--ar:0.753"><button type="button" data-full="img/ev-archedu-1.jpg" data-cap="Making a replica artefact, archaeology outreach, 2024" aria-label="Enlarge: Making a replica artefact, archaeology outreach, 2024"><img src="img/t/ev-archedu-1.jpg" alt="Making a replica artefact, archaeology outreach, 2024" loading="lazy"></button><figcaption>Making a replica artefact, archaeology outreach, 2024</figcaption></figure><figure style="--ar:1.333"><button type="button" data-full="img/qubinq-2.jpg" data-cap="Qubing, home of the “Jade Tales” summer camp, 2024" aria-label="Enlarge: Qubing, home of the “Jade Tales” summer camp, 2024"><img src="img/t/qubinq-2.jpg" alt="Qubing, home of the “Jade Tales” summer camp, 2024" loading="lazy"></button><figcaption>Qubing, home of the “Jade Tales” summer camp, 2024</figcaption></figure><figure style="--ar:0.75"><button type="button" data-full="img/palau-3.jpg" data-cap="Fieldwork with Palauan partners, Jul 2026" aria-label="Enlarge: Fieldwork with Palauan partners, Jul 2026"><img src="img/t/palau-3.jpg" alt="Fieldwork with Palauan partners, Jul 2026" loading="lazy"></button><figcaption>Fieldwork with Palauan partners, Jul 2026</figcaption></figure><figure style="--ar:0.706"><button type="button" data-full="img/palau-poster.jpg" data-cap="Island Resonance results poster from the Palau exchange, 2026 (in Mandarin)" aria-label="Enlarge: Island Resonance results poster from the Palau exchange, 2026 (in Mandarin)"><img src="img/t/palau-poster.jpg" alt="Island Resonance results poster from the Palau exchange, 2026 (in Mandarin)" loading="lazy"></button><figcaption>Island Resonance results poster from the Palau exchange, 2026 (in Mandarin)</figcaption></figure></div>
+<div class="jr"><figure style="--ar:0.707"><button type="button" data-full="img/seastone-pg-02.jpg" data-cap="Sea of Stone (石之海): the project report, 2026 (in Mandarin)" aria-label="Enlarge: Sea of Stone (石之海): the project report, 2026 (in Mandarin)"><img src="img/t/seastone-pg-02.jpg" alt="Sea of Stone (石之海): the project report, 2026 (in Mandarin)" loading="lazy"></button><figcaption>Sea of Stone (石之海): the project report, 2026 (in Mandarin)</figcaption></figure><figure style="--ar:0.707"><button type="button" data-full="img/seastone-pg-06.jpg" data-cap="The Sea of Stone route, from Penghu basalt to sites across the strait" aria-label="Enlarge: The Sea of Stone route, from Penghu basalt to sites across the strait"><img src="img/t/seastone-pg-06.jpg" alt="The Sea of Stone route, from Penghu basalt to sites across the strait" loading="lazy"></button><figcaption>The Sea of Stone route, from Penghu basalt to sites across the strait</figcaption></figure><figure style="--ar:0.75"><button type="button" data-full="img/seastone-1.jpg" data-cap="Basalt coast on Qimei, Penghu" aria-label="Enlarge: Basalt coast on Qimei, Penghu"><img src="img/t/seastone-1.jpg" alt="Basalt coast on Qimei, Penghu" loading="lazy"></button><figcaption>Basalt coast on Qimei, Penghu</figcaption></figure><figure style="--ar:0.75"><button type="button" data-full="img/seastone-2.jpg" data-cap="A basalt stone tool" aria-label="Enlarge: A basalt stone tool"><img src="img/t/seastone-2.jpg" alt="A basalt stone tool" loading="lazy"></button><figcaption>A basalt stone tool</figcaption></figure></div>
+<div class="jr"><figure style="--ar:1.333"><button type="button" data-full="img/astro-2.jpg" data-cap="Setting up telescopes at dusk, winter observing camp of the Cheng Kung High School astronomy club, Feb 2026" aria-label="Enlarge: Setting up telescopes at dusk, winter observing camp of the Cheng Kung High School astronomy club, Feb 2026"><img src="img/t/astro-2.jpg" alt="Setting up telescopes at dusk, winter observing camp of the Cheng Kung High School astronomy club, Feb 2026" loading="lazy"></button><figcaption>Setting up telescopes at dusk, winter observing camp of the Cheng Kung High School astronomy club, Feb 2026</figcaption></figure><figure style="--ar:1.333"><button type="button" data-full="img/astro-3.jpg" data-cap="Red light only: aligning a telescope after dark, Feb 2026" aria-label="Enlarge: Red light only: aligning a telescope after dark, Feb 2026"><img src="img/t/astro-3.jpg" alt="Red light only: aligning a telescope after dark, Feb 2026" loading="lazy"></button><figcaption>Red light only: aligning a telescope after dark, Feb 2026</figcaption></figure><figure style="--ar:1.333"><button type="button" data-full="img/astro-1.jpg" data-cap="Stars over the club observing night, Oct 2025" aria-label="Enlarge: Stars over the club observing night, Oct 2025"><img src="img/t/astro-1.jpg" alt="Stars over the club observing night, Oct 2025" loading="lazy"></button><figcaption>Stars over the club observing night, Oct 2025</figcaption></figure><figure style="--ar:1.333"><button type="button" data-full="img/astro-4.jpg" data-cap="Astrophotographs at the club exhibition, May 2026" aria-label="Enlarge: Astrophotographs at the club exhibition, May 2026"><img src="img/t/astro-4.jpg" alt="Astrophotographs at the club exhibition, May 2026" loading="lazy"></button><figcaption>Astrophotographs at the club exhibition, May 2026</figcaption></figure></div>
+    </div>
+  </div>
+</section>
+
+<section id="cv">
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow">Curriculum vitae</div>
+        <h2>The record, in brief</h2>
+      </div>
+      <a class="btn" href="Hu_YuJie_CV.pdf" target="_blank" rel="noopener">Open the full CV (PDF)</a>
+    </header>
+    <div class="facts">
+      <div><b>M.S. Geosciences</b><span>NTU · Jan 2027 (expected)</span></div>
+      <div><b>B.S. + B.A.</b><span>Geosciences &amp; Anthropology, NTU · rank 1 / 30</span></div>
+      <div><b>GPA 4.17 / 4.30</b><span>in both degrees</span></div>
+      <div><b>6 semesters</b><span>teaching assistant · 22 course offerings</span></div>
+      <div><b>28 field sites</b><span>Taiwan, Japan, the Philippine Sea, Palau</span></div>
+    </div>
+    <details class="cvd">
+      <summary>Read the full CV on this page</summary>
+    <div class="cv">
+      <h3>Education</h3>
+      <div>
+        <div class="ent">
+          <div class="row"><b>M.S. in Geosciences (Geology Division)</b><span class="when">Sep 2024 – Jan 2027 (expected)</span></div>
+          <div class="org">National Taiwan University, Taipei</div>
+          <ul>
+            <li>Thesis: <i>Multivariate Fingerprinting of Luzon Arc Tephra by In Situ Trace Elements: A 2-Myr Record from Core MD97-2143</i></li>
+            <li>Advisor: Prof. Mei-Fei Chu · GPA 4.17 / 4.30 · Marine Science Program certificate (2026)</li>
+          </ul>
+        </div>
+        <div class="ent">
+          <div class="row"><b>B.S. in Geosciences &amp; B.A. in Anthropology (double major)</b><span class="when">Sep 2020 – Jun 2024</span></div>
+          <div class="org">National Taiwan University, Taipei</div>
+          <ul>
+            <li>GPA 4.17 / 4.30 · Departmental rank 1 / 30</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Research</h3>
+      <div>
+        <div class="ent">
+          <div class="row"><b>Graduate Researcher</b><span class="when">Sep 2024 – present</span></div>
+          <div class="org">Department of Geosciences, National Taiwan University</div>
+          <ul><li>Single-shard tephra geochemistry and statistical provenance of marine core MD97-2143 (see Research above).</li></ul>
+        </div>
+        <div class="ent">
+          <div class="row"><b>Volcano monitoring fieldwork (invited)</b><span class="when">Nov 2026</span></div>
+          <div class="org">Shimabara Observatory, Institute of Seismology and Volcanology, Kyushu University</div>
+          <ul><li>Joined the observatory team, at the invitation of Prof. Takeshi Matsushima, on the restricted summit of Heisei-Shinzan, the 1990–95 lava dome of Unzen Volcano, to maintain and retrieve seismic monitoring instruments.</li></ul>
+        </div>
+        <div class="ent">
+          <div class="row"><b>Research Assistant (short-term contract)</b><span class="when">Dec 2025 – Feb 2026</span></div>
+          <div class="org">Laboratory of Prof. Scarlett Chiu, Institute of History and Philology, Academia Sinica</div>
+          <ul>
+            <li>SEM and petrographic analysis of Lapita ceramics for provenance and social-network studies of the Bismarck Archipelago and southwest Pacific.</li>
+            <li>Field interpreter and site guide for five visiting Pacific archaeologists during the Lapita and Field School Workshop, Jan 2026.</li>
+          </ul>
+        </div>
+        <div class="ent">
+          <div class="row"><b>Shipboard science team (student), Cruise NOR1-T043</b><span class="when">Nov 2025</span></div>
+          <div class="org">R/V New Ocean Researcher 1, Field Work in Marine Geology</div>
+          <ul><li>Coring, navigation logging and core description; co-wrote the CT and XRF scanning report on cores T043 X1 and H2.</li></ul>
+        </div>
+        <div class="ent">
+          <div class="row"><b>Field Researcher, petrographic analysis</b><span class="when">Feb 2024</span></div>
+          <div class="org">Gaoshifo Police Residence Archaeological Site, Pingtung</div>
+          <ul><li>Excavation, 3D scanning and petrographic provenance of building materials.</li></ul>
+        </div>
+        <div class="ent">
+          <div class="row"><b>Summer Undergraduate Research Fellow</b><span class="when">Jul – Sep 2023</span></div>
+          <div class="org">STRIDE-C, National Taiwan University</div>
+          <ul><li>Temperature, pressure and compositional history of geothermal scaling from clumped isotopes and LA-ICP-MS; rated Excellent.</li></ul>
+        </div>
+      </div>
+
+      <h3>Presentations</h3>
+      <div>
+        <p class="ref"><b>Hu, Y.-J.</b>, Chu, M.-F., Iizuka, Y., Lee, H.-Y., &amp; Horng, C.-S. (2026). Multivariate fingerprinting of Luzon Arc tephra by in situ trace elements: A 2-Myr record from core MD97-2143. <b>AGU Annual Meeting 2026</b>, San Francisco, poster V41F-3832, 10 Dec 2026.</p>
+        <p class="ref"><b>Hu, Y.-J.</b>, Chu, M.-F., Iizuka, Y., Lee, H.-Y., &amp; Horng, C.-S. (2026). The potential of in situ trace element geochemistry in tephrochronology: Revisiting marine core MD97-2143, western Philippine Sea. Annual Conference of the Chinese Taipei Geophysical Society &amp; Geological Society Located in Taipei, Chiayi, poster. <b>Excellent Student Paper Award.</b></p>
+        <p class="ref">Huang, Y.-T., Huang, Y.-H., &amp; <b>Hu, Y.-J.</b> (2026). NOR1-T043 core X1 H2: CT and XRF results. Youth Forum, Field Work in Marine Geology, Institute of Oceanography, NTU, oral.</p>
+        <p class="ref"><b>Hu, Y.-J.</b>, Chu, M.-F., Iizuka, Y., Lee, H.-Y., &amp; Horng, C.-S. (2026). Advancing tephra provenance through in situ trace elements and multivariate analysis. 52nd Youth Forum, Department of Geosciences, NTU, oral and poster.</p>
+        <p class="ref">Jiang, E-R., <b>Hu, Y.-J.</b>, Lin, C.-Y., &amp; Yew, S.-H. (2024). Application of petrographic analysis at Gaoshifo's Police Residence. Annual Conference of the Taiwan Society of Archaeology, poster. <b>Excellent Poster Award.</b></p>
+      </div>
+
+      <h3>Publications</h3>
+      <div>
+        <div class="sub">Articles, reviews and reference works</div>
+        <p class="ref"><b>Hu, Y.-J.</b>, Huang, T.-H., Yang, Y.-T., &amp; Hsiao, C. (2025). Comparing the development of public archaeology in Taiwan and China. <i>Journal of Anthroculture</i> (人類與文化), (50), 180–196. <a href="https://doi.org/10.6719/HC.202512_(50).0011" target="_blank" rel="noopener">doi:10.6719/HC.202512_(50).0011</a> (in Mandarin)</p>
+        <p class="ref"><b>Hu, Y.-J.</b> (under review). Book review: <i>Tunguska: A Siberian Mystery and Its Environmental Legacy</i>. <i>Journal of Geographical Science</i> (地理學報). (in Mandarin)</p>
+        <p class="ref"><b>Hu, Y.-J.</b> (2025). Tadao Kano. Online entry, Department of Anthropology, National Taiwan University. <a href="https://anthro.ntu.edu.tw/%E9%B9%BF%E9%87%8E%E5%BF%A0%E9%9B%84/" target="_blank" rel="noopener">Read</a> (in Mandarin)</p>
+        <div class="sub">Public scholarship (in Mandarin)</div>
+        <p class="ref"><b>Hu, Y.-J.</b> (2026). When the brain is "outsourced": Data sensitivity and teaching in the AI era, seen through Earth big data. <i>NTU AI Insight</i>. <a href="https://aiinsight.ntu.edu.tw/zh-TW/posts/6" target="_blank" rel="noopener">Read</a></p>
+        <p class="ref"><b>Hu, Y.-J.</b> (2026). Taiwan jade: A treasure linking ancient and modern civilizations. <i>NTU Archaeology</i>. <a href="https://www.facebook.com/share/p/195F5GWToR/" target="_blank" rel="noopener">Read</a></p>
+        <p class="ref"><b>Hu, Y.-J.</b> (2025). Four-part series for the NTU Geological Specimen Museum: sediment cores as time capsules (<a href="https://www.facebook.com/share/p/18LKEdP8P9/" target="_blank" rel="noopener">1</a>, <a href="https://www.facebook.com/share/p/1dtrXc4JBo/" target="_blank" rel="noopener">2</a>) and the Gongguan Tuff, NTU's building stone (<a href="https://www.facebook.com/share/p/1Bnk82aNug/" target="_blank" rel="noopener">3</a>, <a href="https://www.facebook.com/share/p/1CB1mgwZDJ/" target="_blank" rel="noopener">4</a>).</p>
+        <p class="ref"><b>Hu, Y.-J.</b>, Jiang, Y.-R., Yu, S.-H., &amp; Lin, C.-Y. (2024). 3D scanning and restoration of the Gaoshifo Police Residence. <i>ArcGIS StoryMaps</i>. <a href="https://storymaps.arcgis.com/stories/c38cb3064f474709ab7d94efb316dbba" target="_blank" rel="noopener">Read</a></p>
+      </div>
+
+      <h3>Honors</h3>
+      <div>
+        <dl class="hon">
+          <dt>2026</dt><dd>Second Prize, Outstanding Paper Competition<small>Earth Science Research Promotion Center, National Science and Technology Council; one of three second prizes among 15 awards</small></dd>
+          <dt>2026</dt><dd>Excellent Student Paper Award<small>Joint student paper competition, annual conference of Taiwan's geophysical and geological societies</small></dd>
+          <dt>2024</dt><dd>Phi Tau Phi Scholastic Honor Society, Honorary Member<small>Up to 1% of NTU's graduating undergraduates</small></dd>
+          <dt>2024</dt><dd>College of Science Dean's Award<small>No more than 10% of each department's graduating class</small></dd>
+          <dt>2024</dt><dd>Excellent Poster Award, Taiwan Society of Archaeology</dd>
+          <dt>2023</dt><dd>NTU Presidential Award<small>Up to 2% of a department's undergraduates</small></dd>
+          <dt>2020–24</dt><dd>NTU Fu Bell Scholarship<small>NTU's flagship merit scholarship for top entering students, renewed in six later semesters</small></dd>
+          <dt>2021–24</dt><dd>Dean's List, five semesters<small>Roughly the top 5% of each class</small></dd>
+        </dl>
+      </div>
+
+      <h3>Teaching</h3>
+      <div>
+        <p style="margin:0 0 10px">Teaching assistant in the Department of Geosciences, NTU, for six consecutive semesters (Spring 2024 – Fall 2026), across 22 course offerings.</p>
+        <ul style="margin:0;padding-left:18px">
+          <li><b>Head TA</b>, Introduction to Geological Survey I (2025): led the four-day field course in eastern Taiwan, from registration, transport and lodging to the link between faculty, TAs and students.</li>
+          <li><b>Earth Materials Lab</b> (2024–2026): mineral and igneous-rock identification in thin section and hand specimen.</li>
+          <li><b>Overseas field TA</b>, Kyushu and Amakusa, Japan (2025, 2026).</li>
+          <li><b>Exploring Earth Big Data</b> (2026), Analysis of Geochemical Data (Python labs), Geochemical Perspectives on Petrogenesis (liaison for Prof. Julian Pearce), East Asian Tectonics, Introduction to Geosciences I &amp; II.</li>
+          <li><b>Geography Olympiad Instructor</b>, Kang Chiao International School, Xiugang Campus (Sep 2026 – present).</li>
+        </ul>
+      </div>
+
+      <h3>Outreach</h3>
+      <div>
+        <div class="ent">
+          <div class="row"><b>Island Resonance (島嶼共鳴), co-founder and geoscience lead</b><span class="when">2026 – present</span></div>
+          <ul>
+            <li>A gamified outdoor learning module that turns local geology, marine issues and culture into orienteering puzzles; eight-member team from several universities.</li>
+            <li>Palau field exchange (Jul 2026) with the Ebiil Society, Palau Community College and the Palau International Coral Reef Center. <a href="https://dschool.ntu.edu.tw/wp-content/uploads/2026/09/2nd-SDGs-poster-1.png" target="_blank" rel="noopener">Results poster</a> (in Mandarin)</li>
+          </ul>
+        </div>
+        <div class="ent">
+          <div class="row"><b>Sea of Stone (石之海), proposal author and project lead</b><span class="when">2026</span></div>
+          <ul><li>Selected team, Youth Development Administration, Ministry of Education. Traced prehistoric Penghu basalt stone-tool networks across the Taiwan Strait.</li></ul>
+        </div>
+        <div class="ent">
+          <div class="row"><b>Teaching children and students</b><span class="when">2023 – present</span></div>
+          <ul>
+            <li>Volcanology instructor, Little Geologist Camp (winters 2023–2025).</li>
+            <li>"Jade Tales" instructor, Qubing Archaeological Summer Camp, Bunun community of Qubing (2024).</li>
+            <li>Club advisor, Astronomy Club, Taipei Municipal Cheng Kung Senior High School (2025 – present); founding board director, Network of Observers for Visual Astronomy (2026 – present).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Skills</h3>
+      <div>
+        <p style="margin:0 0 8px"><b>Analytical.</b> SEM-EDS imaging and particle screening, EPMA, LA-ICP-MS on single glass shards, optical petrography, thin-section and grain-mount preparation, optical image mosaicking.</p>
+        <p style="margin:0 0 8px"><b>Other lab and field work.</b> Clumped-isotope analysis, XRD, CT and XRF core-scan data, shipboard coring, ceramic and building-material petrography, archaeological excavation, 3D scanning.</p>
+        <p style="margin:0 0 8px"><b>Computational.</b> Python (Jupyter, scikit-learn), machine learning, multivariate statistics and statistical provenance testing, geochemical database compilation, QGIS, ArcGIS StoryMaps, GCDkit.</p>
+        <p style="margin:0"><b>Languages.</b> Mandarin (native), English (professional working proficiency). <b>Memberships.</b> AGU; Geological Society Located in Taipei; Chinese Taipei Geophysical Society.</p>
+      </div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:6px">Contact</div>
+      Yu-Jie Hu · Department of Geosciences, National Taiwan University, No. 1, Sec. 4, Roosevelt Rd., Taipei 10617, Taiwan<br>
+      <span class="mono">sciencejackson0812@gmail.com</span>
+    </div>
+    <div>Photographs © Yu-Jie Hu and fieldwork companions · Coastline: Natural Earth · Updated December 2026</div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo">
+  <button type="button" id="lbclose">Close</button>
+  <img id="lbimg" alt="">
+  <p id="lbcap"></p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+const CATS = {
+  course:   {label:"Field course (student)", v:"--c-course"},
+  ta:       {label:"Teaching assistant",     v:"--c-ta"},
+  research: {label:"Research",               v:"--c-research"},
+  archaeo:  {label:"Archaeology & outreach", v:"--c-archaeo"}
+};
+// [lon, lat]
+const SITES = [
+  {id:"core", name:"Core MD97-2143", zh:"", ll:[124.65,15.87], cat:"research", date:"Thesis core", sort:"2024-09",
+   role:"Master's thesis material",
+   text:"The core I work on, recovered from the Benham Rise in the Philippine Sea east of Luzon. Its eleven visible tephra layers record explosive eruptions of the Luzon Arc over about two million years. I have not sailed here; the core came to me in the lab.",
+   imgs:[]},
+  {id:"hehuan", name:"Hehuanshan, Central Range", zh:"合歡山", ll:[121.276,24.142], cat:"course", date:"Nov 2021", sort:"2021-11",
+   role:"Student · Geological Survey I",
+   text:"My first mapping course: a four-day traverse from the western foothills into the slate belt of the Central Range, finishing above 3,000 m at Hehuanshan.",
+   imgs:[["hehuan-1","Cloud sea over the Central Range"],["hehuan-2","At a survey marker on the ridge"]]},
+  {id:"volc22", name:"Coastal Range volcanics, Hualien", zh:"花蓮海岸山脈", ll:[121.495,23.434], cat:"course", date:"Jan 2022", sort:"2022-01",
+   role:"Student · Introduction to Volcanology field trip",
+   text:"Lavas and volcaniclastic rocks of the Coastal Range, the part of the Luzon Arc that has collided with Taiwan. The same arc produced the ash layers I now study offshore.",
+   imgs:[["volc22-1","Volcanic rocks on the Hualien coast"],["volc22-2","Weathered volcaniclastic outcrop"]]},
+  {id:"taimali", name:"Taimali coast, Taitung", zh:"太麻里", ll:[120.976,22.552], cat:"course", date:"Feb – Mar 2022", sort:"2022-02",
+   role:"Student · Geological Survey IV",
+   text:"Mapping deformed metasedimentary rocks along the beaches and river mouths of southeastern Taiwan.",
+   imgs:[["taimali-1","Working an outcrop on the beach"],["taimali-2","Sunrise over the Pacific at Taimali"]]},
+  {id:"yilan", name:"Yilan Agricultural School site", zh:"宜蘭農校遺址", ll:[121.745,24.745], cat:"archaeo", date:"Jul – Aug 2022", sort:"2022-07",
+   role:"Field excavation intern",
+   text:"Five weeks of excavation in the middle of Yilan city: digging, recording and sieving stratified deposits.",
+   imgs:[["yilan-1","A labelled excavation unit"],["yilan-2","Troweling a waterlogged layer"]]},
+  {id:"lyudao", name:"Lyudao (Green Island)", zh:"綠島", ll:[121.49,22.662], cat:"course", date:"Oct 2022", sort:"2022-10",
+   role:"Student · Geological Survey I",
+   text:"Mapping a volcanic island of the Luzon Arc: andesitic lava, agglomerate and raised coral reef.",
+   imgs:[["lyudao-1","Volcanic headlands of Lyudao"],["lyudao-2","Hammer on a volcanic block"]]},
+  {id:"longdong", name:"Longdong & Bitou Cape", zh:"龍洞、鼻頭角", ll:[121.919,25.112], cat:"course", date:"May 2023", sort:"2023-05",
+   role:"Student · Field Geology Lab",
+   text:"Measuring bedding, joints and sedimentary structures in the sandstone cliffs of the northeast coast.",
+   imgs:[["longdong-1","Sandstone stacks at Bitou Cape"],["longdong-2","Sandstone coast near Longdong"]]},
+  {id:"sedim", name:"Biehxi, Coastal Range", zh:"鱉溪", ll:[121.284,23.143], cat:"course", date:"Jun 2023", sort:"2023-06a",
+   role:"Student · Summer Field Geology (sedimentary)",
+   text:"A week logging turbidites and mudstones along a Coastal Range creek: sediment that filled the basins in front of the colliding arc.",
+   imgs:[["sedim-1","Creek-side exposure in the Coastal Range"],["sedim-2","Bedded turbidites with a scale"]]},
+  {id:"igneous", name:"Penghu basalts", zh:"澎湖玄武岩", ll:[119.571,23.596], cat:"course", date:"Jun – Jul 2023", sort:"2023-06b",
+   role:"Student · Summer Field Geology (igneous)",
+   text:"Columnar-jointed basalt flows of the Penghu Islands, an intraplate volcanic field in the Taiwan Strait.",
+   imgs:[["igneous-1","Columnar basalt"],["igneous-2","Polygonal joint tops on a wave-cut platform"]]},
+  {id:"meta", name:"Central Cross-Island Highway", zh:"中橫", ll:[121.42,24.19], cat:"course", date:"Aug 2023", sort:"2023-08",
+   role:"Student · Summer Field Geology (metamorphic)",
+   text:"Schists and marbles of the metamorphic core of Taiwan, along the Central Cross-Island Highway and Taroko Gorge.",
+   imgs:[["meta-1","Taroko Gorge"],["meta-2","Roadside schist outcrop with the class"]]},
+  {id:"kinmen", name:"Kinmen", zh:"金門", ll:[118.36,24.44], cat:"course", date:"Nov 2023", sort:"2023-11",
+   role:"Student · Geological Survey III",
+   text:"Granite and gneiss on the coast of Kinmen, a piece of the continental margin of southeast China.",
+   imgs:[["kinmen-1","Granite coast of Kinmen"],["kinmen-2","Banded gneiss with a compass for scale"]]},
+  {id:"gaoshifo", name:"Gaoshifo Police Residence", zh:"高士佛駐在所", ll:[120.84,22.12], cat:"archaeo", date:"Jan – Feb 2024", sort:"2024-01",
+   role:"Field researcher · Archaeological Field Methods and Practicum",
+   text:"Excavating a Japanese-era police residence in the mountains of Mudan, Pingtung, and working out where its building stones came from under the petrographic microscope. The work became a poster and an ArcGIS StoryMap.",
+   imgs:[["gaoshifo-1","Excavation unit beside the stone wall foundations"],["gaoshifo-2","The excavation team at work"]]},
+  {id:"jade", name:"Baibao River, Fengtian", zh:"白鮑溪", ll:[121.48,23.876], cat:"archaeo", date:"Apr 2024", sort:"2024-04a",
+   role:"Independent field trip",
+   text:"Looking for nephrite in the river that drains Taiwan's jade deposits; background for my essay on Taiwan jade.",
+   imgs:[["jade-1","In the Baibao River"],["jade-2","Reading the river bed"]]},
+  {id:"eastrift", name:"Longitudinal Valley & Coastal Range", zh:"花東縱谷", ll:[121.25,23.28], cat:"ta", date:"Apr 2024 · Apr 2025 · Apr 2026", sort:"2024-04b",
+   role:"TA (2024, 2026) · Head TA (2025) · Introduction to Geological Survey I",
+   text:"Four days and three nights in eastern Taiwan every spring. As head TA in 2025 I ran registration, transport and lodging and was the link between the faculty, the TA team and the students.",
+   imgs:[["introgeo24-1","Above the Longitudinal Valley, 2024"],["introgeo25-1","Students at a coastal outcrop, 2025"],["introgeo26-2","Rice fields and the Central Range, 2026"]]},
+  {id:"ruisui", name:"Ruisui & Xiuguluan River", zh:"瑞穗、秀姑巒溪", ll:[121.40,23.50], cat:"ta", date:"2024 – 2026", sort:"2024-05",
+   role:"TA · Introduction to Geosciences II · auditor, Geological Survey II (2025)",
+   text:"Field days for first-year geoscience majors in the river beds and outcrops around Ruisui. In 2025 I also joined the four-day Geological Survey II here.",
+   imgs:[["geoII25-1","First-year students in the river bed"],["ruisui-2","The Xiuguluan River valley"],["geoII25-2","A green boulder from the river bed"]]},
+  {id:"qubinq", name:"Qubing, Nantou", zh:"曲冰", ll:[121.077,23.946], cat:"archaeo", date:"Aug 2024", sort:"2024-08a",
+   role:"Instructor · \"Jade Tales\" summer camp",
+   text:"Our team went into the Bunun community of Qubing to teach elementary-school children about the archaeology of the Qubing site and the jade that travelled across prehistoric Taiwan.",
+   imgs:[["qubinq-1","River gorge near Qubing"],["qubinq-2","The village"]]},
+  {id:"huayu", name:"Huayu & the Penghu islands", zh:"花嶼、澎湖", ll:[119.32,23.405], cat:"research", date:"Aug 2024 · Aug – Sep 2026", sort:"2024-08b",
+   role:"Field survey team",
+   text:"Two survey trips to Penghu. Huayu, the westernmost inhabited island, is the one island not built from the young basalts that cover the rest of the archipelago; in 2026 the survey went on to the basalt coasts of Xiyu and Baisha.",
+   imgs:[["penghu26-3","Basalt cliffs above a coastal road, 2026"],["penghu26-2","Weathered volcanic outcrop, 2026"],["huayu-1","The rocky coast of Huayu, 2024"],["penghu26-4","Hammer on a wave-cut basalt platform, 2026"]]},
+  {id:"luye", name:"Luye, Taitung", zh:"鹿野", ll:[121.139,22.876], cat:"course", date:"Oct 2024", sort:"2024-10a",
+   role:"Auditor · Geological Survey III",
+   text:"River terraces and the western edge of the Longitudinal Valley in southern Taitung.",
+   imgs:[["luye-1","View across the Longitudinal Valley"],["luye-2","Examining a stream-side outcrop"]]},
+  {id:"earthmat", name:"Datun Volcano Group, Yangmingshan", zh:"大屯火山群", ll:[121.603,25.176], cat:"ta", date:"Oct 2024", sort:"2024-10b",
+   role:"TA · Earth Materials field trip",
+   text:"Fumaroles, sulfur and andesite at Yangmingshan, and the sandstone platforms of the north coast, for the Earth Materials class I helped run.",
+   imgs:[["earthmat-1","Fumaroles in the Datun volcanoes"],["earthmat-2","Students on the north coast"]]},
+  {id:"hazard", name:"Central Taiwan landslides", zh:"南投", ll:[120.853,23.777], cat:"course", date:"Nov 2024", sort:"2024-11",
+   role:"Student · Geologic Hazard Field Survey",
+   text:"Landslides, debris flows and river aggradation in the mountains of Nantou.",
+   imgs:[["hazard-1","Landslide scars on a mountain slope"],["hazard-2","The class at a viewpoint"]]},
+  {id:"lanyu", name:"Lanyu (Orchid Island)", zh:"蘭嶼", ll:[121.548,22.045], cat:"course", date:"May 2025 · Nov 2026", sort:"2025-05",
+   role:"Auditor · Geological Survey IV (2025) · field survey (Nov 2026)",
+   text:"The southern volcanic island of the Luzon Arc in Taiwan. I mapped its landforms from elevation data as an undergraduate before I first stood on it, and went back for a week of survey in November 2026.",
+   imgs:[["lanyu26-1","Volcanic coast and offshore islets, 2026"],["lanyu26-2","Volcanic breccia in a sea cliff, 2026"],["lanyu26-3","A bay on the Lanyu coast, 2026"],["lanyu26-4","Survey team on a cobble beach, 2026"],["lanyu25-1","Volcanic blocks on the coast, 2025"]]},
+  {id:"kyushu", name:"Amakusa, Shimabara & Aso", zh:"天草、島原", ll:[130.13,32.47], cat:"ta", date:"Jul 2025 · Jun 2026", sort:"2025-07",
+   role:"Overseas field TA · Geological Survey I (2025) and V (2026)",
+   text:"Two summers with NTU's overseas field course in western Kyushu: the Amakusa islands, the Unzen volcanic area and Aso. I handled travel logistics, taught on site and reviewed the students' field posters.",
+   imgs:[["kyushu25-1","A volcanic hillside in western Kyushu"],["kyushu26-1","Aso, 2026"],["kyushu25-3","Torii on a wave-cut platform, Amakusa"]]},
+  {id:"cruise", name:"Cruise NOR1-T043", zh:"新海研1號", ll:[120.36,22.30], cat:"research", date:"Nov 2025", sort:"2025-11",
+   role:"Shipboard science team (student)",
+   text:"Four days on R/V New Ocean Researcher 1 off Kaohsiung and Pingtung: coring, navigation logging and core description. Back on land we CT- and XRF-scanned the cores.",
+   imgs:[["cruise-1","Handling a core on deck"],["cruise-2","Recovering the corer"],["cruise-3","Weather over the Taiwan Strait"]]},
+  {id:"lapita", name:"Lapita field school, southern Taiwan", zh:"", ll:[120.73,22.74], cat:"archaeo", date:"Jan 2026", sort:"2026-01",
+   role:"Interpreter and site guide · Academia Sinica",
+   text:"Guided five visiting Pacific archaeologists through excavations and Indigenous heritage sites in the mountains of southern Taiwan during the Lapita and Field School Workshop.",
+   imgs:[["lapita-1","Visiting an excavation"],["lapita-2","Mountains of southern Taiwan"]]},
+  {id:"guishan", name:"Guishan Island", zh:"龜山島", ll:[121.952,24.843], cat:"research", date:"May 2026", sort:"2026-05",
+   role:"Volcanological field visit",
+   text:"Taiwan's youngest volcano, a small andesitic island off Yilan at the southwestern end of the Okinawa Trough.",
+   imgs:[["guishan-1","The cliffs of Guishan Island"],["guishan-2","Lava and pyroclastic slopes"]]},
+  {id:"palau", name:"Palau", zh:"帛琉", ll:[134.55,7.45], cat:"archaeo", date:"Jul 2026", sort:"2026-07a",
+   role:"Liaison · Island Resonance team",
+   text:"Twelve days with Palauan partners on community-led ocean literacy: the Ebiil Society youth camp, Palau Community College and the Palau International Coral Reef Center. I handled the archaeology-side contacts.",
+   imgs:[["palau-1","Stone path at the shore"],["palau-2","The Rock Islands"],["palau-3","Fieldwork with Palauan partners"]]},
+  {id:"seastone", name:"Qimei & northern Penghu", zh:"七美", ll:[119.43,23.207], cat:"archaeo", date:"Jul 2026", sort:"2026-07b",
+   role:"Project lead · Sea of Stone",
+   text:"Following prehistoric basalt stone tools back to their source on Qimei and the northern islets of Penghu, for a Ministry of Education youth project I wrote and led.",
+   imgs:[["seastone-1","Basalt coast on Qimei"],["seastone-2","A basalt stone tool"],["seastone-3","Basalt hill in northern Penghu"]]},
+  {id:"unzen", name:"Heisei-Shinzan, Unzen", zh:"平成新山", ll:[130.299,32.761], cat:"research", date:"14 – 17 Nov 2026", sort:"2026-11",
+   role:"Invited field participant · Shimabara Observatory, Kyushu University",
+   text:"With the observatory team on the restricted summit of the 1990–95 lava dome, maintaining and retrieving seismic monitoring instruments. The dome still steams; the summit is a field of loose dacite blocks.",
+   imgs:[["unzen16-2","Steam rising from the summit of the lava dome"],["unzen26-1","Crossing the block field with the observatory team"],["unzen16-3","Shimabara city below the dome"],["unzen16-6","On the summit blocks"],["unzen26-2","Fumaroles on the flank of Unzen"]]}
+];
+const REGIONS = {
+  taiwan:{b:[[118.05,21.85],[122.25,25.45]]},
+  kyushu:{b:[[129.7,31.95],[131.4,33.2]]},
+  palau:{b:[[134.05,6.85],[134.95,8.0]]},
+  all:{b:[[116.5,5.5],[136.5,34.0]]}
+};
+
+const $ = s => document.querySelector(s);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const col = c => `var(${CATS[c].v})`;
+let selected = null, pinned = false;
+
+// legend + list
+$("#legend").innerHTML = Object.entries(CATS).map(([k,c]) => `<span><i style="background:var(${c.v})"></i>${c.label}</span>`).join("");
+const sorted = [...SITES].sort((a,b) => a.sort.localeCompare(b.sort));
+$("#sites").innerHTML = sorted.map(s => `<button type="button" data-id="${s.id}"><i style="background:${col(s.cat)}"></i><span class="n">${s.name}</span><span class="d">${s.date.split(" · ")[0]}</span></button>`).join("");
+
+function dms(v, pos, neg){
+  const h = v >= 0 ? pos : neg; v = Math.abs(v);
+  const d = Math.floor(v), m = Math.round((v - d) * 60);
+  return `${d}°${String(m).padStart(2,"0")}′${h}`;
+}
+function renderCard(s){
+  const c = CATS[s.cat];
+  const photos = s.imgs.length ? `<div class="strip">${s.imgs.map(([f,cap]) =>
+      `<button type="button" data-full="img/${f}.jpg" data-cap="${cap.replace(/"/g,"&quot;")}" aria-label="Enlarge photo: ${cap.replace(/"/g,"&quot;")}"><img src="img/t/${f}.jpg" alt="${cap.replace(/"/g,"&quot;")}" loading="lazy"></button>`).join("")}</div>` : "";
+  $("#card").innerHTML = `
+    <div class="cat eyebrow"><i style="background:${col(s.cat)}"></i>${c.label}</div>
+    <h3>${s.name}${s.zh ? `<span class="zh">${s.zh}</span>` : ""}</h3>
+    <div class="meta"><span><b>${s.date}</b></span><span>${s.role}</span><span class="mono muted">${dms(s.ll[1],"N","S")} ${dms(s.ll[0],"E","W")}</span></div>
+    <p>${s.text}</p>${photos}`;
+}
+function renderIntro(){
+  $("#card").innerHTML = `
+    <div class="eyebrow">${SITES.length} places · 2021–2026</div>
+    <h3>Pick a point on the map</h3>
+    <p>Field courses I took, field courses I taught, research trips, and archaeology and outreach projects, from the Central Range of Taiwan to Kyushu and Palau.</p>
+    <p class="hint">Start with the core site east of Luzon (West Pacific view), the cruise off southwest Taiwan, or Unzen in Kyushu.</p>`;
+}
+renderIntro();
+
+// lightbox
+const lb = $("#lb");
+function openLb(src, cap){ $("#lbimg").src = src; $("#lbimg").alt = cap; $("#lbcap").textContent = cap; lb.hidden = false; $("#lbclose").focus(); }
+function closeLb(){ lb.hidden = true; $("#lbimg").src = ""; }
+document.addEventListener("click", e => { const b = e.target.closest("button[data-full]"); if (b) openLb(b.dataset.full, b.dataset.cap); });
+$("#lbclose").addEventListener("click", closeLb);
+lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !lb.hidden) closeLb(); });
+
+// copy email
+$("#copy").addEventListener("click", () => {
+  const t = $("#mail").textContent;
+  const done = () => { $("#copy").textContent = "Copied"; setTimeout(() => $("#copy").textContent = "Copy email", 1800); };
+  try {
+    navigator.clipboard.writeText(t).then(done, () => { selectMail(); });
+  } catch (err) { selectMail(); }
+});
+function selectMail(){ const r = document.createRange(); r.selectNodeContents($("#mail")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $("#copy").textContent = "Press Ctrl+C"; }
+
+// cover slideshow
+(function(){
+  const figs=[...document.querySelectorAll("#reel figure")], dots=$("#dots");
+  let i=0, timer=null;
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  figs.forEach((f,n)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Show photo "+(n+1)+": "+f.querySelector("figcaption").firstChild.textContent);b.addEventListener("click",()=>{show(n);restart();});dots.appendChild(b);});
+  function show(n){figs[i].classList.remove("on");i=(n+figs.length)%figs.length;figs[i].classList.add("on");[...dots.children].forEach((b,k)=>b.setAttribute("aria-current",String(k===i)));}
+  function restart(){clearInterval(timer);if(!reduce) timer=setInterval(()=>show(i+1),6500);}
+  show(0);restart();
+  $("#reel").addEventListener("pointerenter",()=>clearInterval(timer));
+  $("#reel").addEventListener("pointerleave",restart);
+  document.addEventListener("visibilitychange",()=>document.hidden?clearInterval(timer):restart());
+})();
+
+// map
+const svg = d3.select("#map"), box = $("#mapbox");
+const proj = d3.geoMercator().scale(4000).translate([0,0]);
+const path = d3.geoPath(proj);
+const root = svg.append("g");
+const gGrat = root.append("path").attr("class","grat");
+const gLand = root.append("g");
+const gLab = root.append("g");
+const gMk = root.append("g");
+let W = 0, H = 0, K = 1;
+
+const zoom = d3.zoom().scaleExtent([0.08, 80])
+  .filter(e => (e.type === "wheel" ? e.ctrlKey : !e.button))
+  .on("zoom", e => { root.attr("transform", e.transform); K = e.transform.k; sizeMarkers(); });
+svg.call(zoom).on("dblclick.zoom", null);
+
+function sizeMarkers(){
+  gMk.selectAll("circle.dot").attr("r", d => (selected === d.id ? 8 : 6) / K);
+  gMk.selectAll("circle.halo").attr("r", 12 / K);
+  gLab.selectAll("text").style("font-size", (11 / K) + "px");
+}
+function fit(region, animate = true){
+  const [[x0,y0],[x1,y1]] = REGIONS[region].b.map(p => proj(p)).reduce((a, p) => [[Math.min(a[0][0],p[0]),Math.min(a[0][1],p[1])],[Math.max(a[1][0],p[0]),Math.max(a[1][1],p[1])]], [[Infinity,Infinity],[-Infinity,-Infinity]]);
+  const pad = 30, top = 56;
+  const k = Math.min((W - pad*2) / (x1 - x0), (H - pad - top - 40) / (y1 - y0));
+  const tx = W/2 - k * (x0 + x1) / 2, ty = top + (H - top - 40)/2 - k * (y0 + y1) / 2;
+  const t = d3.zoomIdentity.translate(tx, ty).scale(k);
+  (animate && !matchMedia("(prefers-reduced-motion: reduce)").matches ? svg.transition().duration(650) : svg).call(zoom.transform, t);
+  document.querySelectorAll(".regions button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.r === region)));
+}
+function regionOf(s){ const [x,y] = s.ll; if (x > 129 && y > 30) return "kyushu"; if (x > 133 && y < 9) return "palau"; if (x > 122.5) return "all"; return "taiwan"; }
+function select(id, opts = {}){
+  const s = SITES.find(d => d.id === id); if (!s) return;
+  selected = id; renderCard(s);
+  gMk.selectAll(".mk").classed("on", d => d.id === id);
+  document.querySelectorAll("#sites button").forEach(b => b.classList.toggle("on", b.dataset.id === id));
+  sizeMarkers();
+  if (opts.fly) {
+    const r = regionOf(s);
+    const cur = document.querySelector('.regions button[aria-pressed="true"]')?.dataset.r;
+    if (cur !== r && !(cur === "all")) fit(r);
+  }
+}
+
+function resize(){
+  const r = box.getBoundingClientRect(); W = r.width; H = r.height;
+  svg.attr("viewBox", `0 0 ${W} ${H}`);
+}
+
+const tip = $("#tip");
+function draw(land){
+  resize();
+  gLand.selectAll("path").data(land.geometries).join("path").attr("class","land").attr("d", path);
+  gGrat.attr("d", path(d3.geoGraticule().extent([[100,-10],[155,48]]).step([1,1])()));
+  const labels = [["TAIWAN",[120.55,23.05]],["LUZON",[121.2,16.6]],["KYUSHU",[130.85,32.95]],["PALAU",[134.75,7.75]],["PHILIPPINE SEA",[128.5,18.5]],["TAIWAN STRAIT",[119.2,24.55]]];
+  gLab.selectAll("text").data(labels).join("text").attr("class","maplabel").attr("text-anchor","middle")
+    .attr("x", d => proj(d[1])[0]).attr("y", d => proj(d[1])[1]).text(d => d[0]);
+  const mk = gMk.selectAll("g").data(SITES).join("g").attr("class","mk")
+    .attr("transform", d => `translate(${proj(d.ll)})`).attr("tabindex", 0).attr("role","button").attr("aria-label", d => `${d.name}, ${d.date}`);
+  mk.append("circle").attr("class","halo").attr("stroke", d => col(d.cat));
+  mk.append("circle").attr("class","dot").attr("fill", d => col(d.cat));
+  mk.on("pointerenter", (e, d) => {
+      if (e.pointerType === "mouse") { if (!pinned) select(d.id); }
+      const r = box.getBoundingClientRect(); tip.textContent = d.name; tip.style.left = (e.clientX - r.left) + "px"; tip.style.top = (e.clientY - r.top) + "px"; tip.style.opacity = 1;
+    })
+    .on("pointerleave", () => { tip.style.opacity = 0; })
+    .on("click", (e, d) => { pinned = true; select(d.id); })
+    .on("keydown", (e, d) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pinned = true; select(d.id); } });
+  svg.on("pointermove", e => {
+    const t = d3.zoomTransform(svg.node()); const r = box.getBoundingClientRect();
+    const p = proj.invert(t.invert([e.clientX - r.left, e.clientY - r.top]));
+    if (p) $("#coord").textContent = `${dms(p[1],"N","S")}  ${dms(p[0],"E","W")}`;
+  });
+  sizeMarkers();
+  fit("taiwan", false);
+  $("#loading").remove();
+}
+
+document.querySelectorAll(".regions button").forEach(b => b.addEventListener("click", () => fit(b.dataset.r)));
+$("#zin").addEventListener("click", () => svg.transition().duration(250).call(zoom.scaleBy, 1.6));
+$("#zout").addEventListener("click", () => svg.transition().duration(250).call(zoom.scaleBy, 1/1.6));
+$("#sites").addEventListener("click", e => {
+  const b = e.target.closest("button[data-id]"); if (!b) return;
+  pinned = true; select(b.dataset.id, {fly:true});
+  const s = SITES.find(d => d.id === b.dataset.id); fit(regionOf(s));
+  $("#mapbox").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"center"});
+});
+let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { resize(); const r = document.querySelector('.regions button[aria-pressed="true"]')?.dataset.r || "taiwan"; fit(r, false); }, 150); });
+
+fetch("land.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(draw)
+  .catch(() => { $("#loading").textContent = "The coastline could not load. The site list below still works."; });
+</script>
+
+</body>
+</html>
